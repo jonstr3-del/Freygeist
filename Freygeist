@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FreyGeist – Grundlagenraum | Innere Klarheit & Selbstführung</title>
+  <meta name="description" content="FreyGeist ist Bildungsarbeit für innere Autonomie. Grundlagenraum: 8 Wochen, begrenzte Teilnehmerzahl, persönliches Vorgespräch." />
+
+  <style>
+    :root{
+      --bg: #fbfaf7;
+      --paper: rgba(255,255,255,.75);
+      --ink: #161616;
+      --muted: rgba(22,22,22,.72);
+      --hair: rgba(22,22,22,.12);
+      --accent: #2d4a3a;  /* gedecktes Grün */
+      --accent2:#1f2f28;
+      --max: 1040px;
+      --radius: 18px;
+      --shadow: 0 18px 60px rgba(0,0,0,.08);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin:0;
+      color: var(--ink);
+      background: var(--bg);
+      font-feature-settings: "liga" 1, "kern" 1;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      line-height: 1.5;
+    }
+
+    /* Background "Denkraum"-Anmutung ohne echtes Foto: Licht + Geometrie */
+    .bg{
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(1000px 700px at 20% 10%, rgba(45,74,58,.10), transparent 60%),
+        radial-gradient(900px 600px at 80% 20%, rgba(22,22,22,.08), transparent 55%),
+        radial-gradient(900px 700px at 50% 90%, rgba(45,74,58,.06), transparent 60%),
+        linear-gradient(180deg, #fdfcf9 0%, #fbfaf7 55%, #f7f5f0 100%);
+    }
+    .grid{
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(to right, rgba(22,22,22,.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(22,22,22,.05) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(900px 550px at 50% 0%, rgba(0,0,0,.65), transparent 70%);
+      opacity: .55;
+      pointer-events: none;
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+
+    /* Topbar */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(251,250,247,.7);
+      border-bottom: 1px solid var(--hair);
+    }
+    .topbar .inner{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 14px;
+    }
+    .brand{
+      display:flex; align-items: baseline; gap: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-weight: 650;
+      font-size: 13px;
+    }
+    .brand span{
+      letter-spacing: .02em;
+      text-transform: none;
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    nav{
+      display:flex;
+      align-items:center;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    nav a{
+      font-size: 13px;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 10px;
+      transition: background .2s ease, color .2s ease;
+    }
+    nav a:hover{
+      background: rgba(22,22,22,.06);
+      color: var(--ink);
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-size: 14px;
+      border: 1px solid var(--hair);
+      background: rgba(255,255,255,.6);
+      transition: transform .12s ease, background .2s ease, border-color .2s ease;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .btn:hover{ background: rgba(255,255,255,.82); border-color: rgba(22,22,22,.18); transform: translateY(-1px); }
+    .btn:active{ transform: translateY(0px); }
+
+    .btn.primary{
+      background: var(--accent);
+      color: #fff;
+      border-color: rgba(0,0,0,.0);
+      box-shadow: 0 14px 32px rgba(45,74,58,.20);
+    }
+    .btn.primary:hover{ background: #284033; }
+
+    .btn.ghost{
+      background: rgba(255,255,255,.18);
+    }
+
+    .hero{
+      padding: 72px 0 34px;
+    }
+    .hero-card{
+      padding: 34px 28px;
+      border: 1px solid var(--hair);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .kicker{
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 10px 0;
+    }
+
+    h1{
+      margin: 0 0 12px 0;
+      font-size: clamp(30px, 4.2vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      font-family: ui-serif, Georgia, "Times New Roman", Times, serif;
+      font-weight: 650;
+    }
+    .sub{
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 62ch;
+      margin: 0 0 18px 0;
+    }
+
+    .actions{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 14px 0 8px;
+    }
+    .micro{
+      color: var(--muted);
+      font-size: 12.5px;
+      margin: 6px 0 0;
+    }
+
+    .divider{
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--hair), transparent);
+      margin: 26px 0;
+    }
+
+    section{
+      padding: 18px 0 0;
+    }
+
+    .section-card{
+      padding: 26px 28px;
+      border: 1px solid var(--hair);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.58);
+      box-shadow: 0 12px 40px rgba(0,0,0,.05);
+      margin-bottom: 18px;
+    }
+
+    h2{
+      margin: 0 0 10px 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+      font-family: ui-serif, Georgia, "Times New Roman", Times, serif;
+      font-weight: 650;
+    }
+    .lead{
+      margin: 0 0 14px 0;
+      color: var(--muted);
+      max-width: 70ch;
+    }
+
+    .cols{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 10px;
+    }
+    .bullets{
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+    .bullets li{ margin: 8px 0; }
+
+    .quote{
+      border-left: 3px solid rgba(45,74,58,.25);
+      padding-left: 14px;
+      margin: 14px 0 0;
+      color: var(--muted);
+    }
+
+    .program{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      border: 1px solid var(--hair);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--muted);
+      background: rgba(255,255,255,.6);
+      margin: 10px 8px 0 0;
+    }
+
+    .faq details{
+      border-top: 1px solid var(--hair);
+      padding: 12px 0;
+    }
+    .faq details:last-child{ border-bottom: 1px solid var(--hair); }
+    .faq summary{
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--ink);
+      list-style: none;
+    }
+    .faq summary::-webkit-details-marker { display:none; }
+    .faq p{ margin: 10px 0 0; color: var(--muted); }
+
+    footer{
+      padding: 38px 0 46px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .foot{
+      display:flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--hair);
+      padding-top: 18px;
+    }
+
+    /* Modal */
+    .modal-backdrop{
+      position: fixed;
+      inset:0;
+      background: rgba(0,0,0,.35);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 22px;
+      z-index: 100;
+    }
+    .modal{
+      width: min(680px, 100%);
+      background: rgba(251,250,247,.95);
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 18px;
+      box-shadow: 0 30px 90px rgba(0,0,0,.25);
+      padding: 18px;
+      backdrop-filter: blur(10px);
+    }
+    .modal header{
+      display:flex; align-items:flex-start; justify-content:space-between; gap: 12px;
+      padding: 6px 6px 0;
+    }
+    .modal h3{
+      margin: 0;
+      font-size: 18px;
+      font-family: ui-serif, Georgia, "Times New Roman", Times, serif;
+    }
+    .close{
+      border: 1px solid var(--hair);
+      background: rgba(255,255,255,.65);
+      border-radius: 12px;
+      padding: 8px 10px;
+      cursor:pointer;
+    }
+    .modal .body{
+      padding: 10px 6px 6px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .form{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .form .full{ grid-column: 1 / -1; }
+    label{ font-size: 12px; color: var(--muted); display:block; margin: 0 0 6px; }
+    input, textarea{
+      width:100%;
+      border: 1px solid rgba(22,22,22,.14);
+      border-radius: 12px;
+      padding: 12px 12px;
+      background: rgba(255,255,255,.7);
+      font: inherit;
+      color: var(--ink);
+      outline: none;
+    }
+    textarea{ min-height: 100px; resize: vertical; }
+    .modal .actions{ margin-top: 12px; justify-content:flex-end; }
+
+    /* Responsive */
+    @media (max-width: 860px){
+      .cols{ grid-template-columns: 1fr; }
+      .program{ grid-template-columns: 1fr; }
+      nav{ display:none; } /* optional: mobile minimal */
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg"></div>
+  <div class="grid"></div>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="inner">
+        <div class="brand">
+          FREYGEIST <span>Bildungsarbeit für innere Autonomie</span>
+        </div>
+
+        <nav aria-label="Navigation">
+          <a href="#ausgangslage">Worum es geht</a>
+          <a href="#denkraum">Denkraum</a>
+          <a href="#programm">Programm</a>
+          <a href="#faq">FAQ</a>
+          <a href="#kontakt">Kontakt</a>
+        </nav>
+
+        <button class="btn primary" data-open-modal>Gespräch anfragen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-card">
+        <p class="kicker">Grundlagenraum · Innere Klarheit & Selbstführung</p>
+
+        <h1>Die Welt, die Sie erleben, ist nicht neutral.<br/>Sie entsteht durch Ihre Wahrnehmung.</h1>
+
+        <p class="sub">
+          Sie reagieren nicht nur auf die Welt – Sie konstruieren sie fortlaufend: durch Denkstrukturen,
+          emotionale Muster, Überzeugungen und unbewusste Bewertungen. Das lässt sich erkennen, klären und führen.
+        </p>
+
+        <div class="actions">
+          <button class="btn primary" data-open-modal>Gespräch anfragen</button>
+          <a class="btn" href="#denkraum">Zum Denkraum</a>
+          <a class="btn ghost" href="#programm">Zum Programm</a>
+        </div>
+
+        <p class="micro">15 Minuten. Unverbindlich. Wir klären, ob es passt.</p>
+
+        <div class="divider"></div>
+
+        <p class="lead">
+          <strong>Innere Freiheit</strong> ist kein Gefühl. Sie ist das Ergebnis bewusster Wahrnehmung.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- AUSGANGSLAGE -->
+    <section id="ausgangslage">
+      <div class="section-card">
+        <h2>Konfrontierende Klarheit</h2>
+        <p class="lead">Sie glauben, auf die Welt zu reagieren.</p>
+
+        <div class="cols">
+          <ul class="bullets">
+            <li>Auf Menschen.</li>
+            <li>Auf Ereignisse.</li>
+            <li>Auf politische Entwicklungen.</li>
+            <li>Auf Medien.</li>
+            <li>Auf Informationen.</li>
+            <li>Auf künstlich erzeugte Inhalte.</li>
+          </ul>
+
+          <div>
+            <p class="lead" style="margin-bottom:10px;">
+              Doch Ihr Erleben entsteht nicht im Außen.
+            </p>
+            <ul class="bullets">
+              <li>Es entsteht durch Ihre Denkstrukturen.</li>
+              <li>Ihre emotionalen Muster.</li>
+              <li>Ihre Überzeugungen.</li>
+              <li>Ihre unbewussten Bewertungen.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="quote">
+          Sie sehen die Welt nicht, wie sie ist. Sie sehen sie durch Ihre innere Konstruktion.<br/>
+          Solange diese Konstruktion unbewusst bleibt, leben Sie reaktiv.
+        </p>
+      </div>
+    </section>
+
+    <!-- ZEITQUALITÄT -->
+    <section id="zeitqualitaet">
+      <div class="section-card">
+        <h2>Zeitqualität</h2>
+        <p class="lead">
+          Wir leben in einer Epoche zunehmender Komplexität. Informationen vervielfachen sich. Meinungen konkurrieren.
+          Künstliche Intelligenz erzeugt Inhalte, die kaum unterscheidbar sind.
+        </p>
+
+        <p class="quote">
+          Entscheidend ist nicht, was existiert.<br/>
+          Entscheidend ist, welche Realität Sie daraus formen.
+        </p>
+
+        <div class="cols">
+          <ul class="bullets">
+            <li>Welche Quellen Sie wählen.</li>
+            <li>Welchen Stimmen Sie glauben.</li>
+            <li>Welche Narrative Sie übernehmen.</li>
+          </ul>
+          <div>
+            <p class="lead" style="margin:0;">
+              Diese Auswahl geschieht nicht zufällig. Sie folgt Ihrer inneren Struktur.
+              Ohne Selbstführung entsteht Abhängigkeit von äußeren Geschichten.
+              Mit Selbstführung entsteht geistige Unabhängigkeit.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KERN -->
+    <section id="kern">
+      <div class="section-card">
+        <h2>Der Kern</h2>
+        <p class="lead">
+          FreyGeist ist Bildungsarbeit für innere Autonomie.
+          Nicht um neue Konzepte. Nicht um Ideologien. Nicht um spirituelle Ersatzgeschichten.
+        </p>
+
+        <p class="quote"><strong>Hier geht es darum, Ihre eigene Wahrnehmung zu durchdringen.</strong></p>
+
+        <div class="cols">
+          <ul class="bullets">
+            <li>Denk- und Verhaltensmuster klar zu erkennen</li>
+            <li>emotionale Reaktivität von bewusster Entscheidung zu unterscheiden</li>
+            <li>Projektionen zu entlarven</li>
+          </ul>
+          <ul class="bullets">
+            <li>geistige Souveränität zu entwickeln</li>
+            <li>Ihre innere Realität bewusst zu gestalten</li>
+            <li>Innere Freiheit als Ergebnis bewusster Wahrnehmung zu kultivieren</li>
+          </ul>
+        </div>
+
+        <p class="lead" style="margin-top:14px;">
+          Innere Freiheit entsteht, wenn Sie nicht länger von unbewussten Mustern gesteuert werden.
+        </p>
+      </div>
+    </section>
+
+    <!-- SELBSTGESTALTUNG -->
+    <section id="selbstgestaltung">
+      <div class="section-card">
+        <h2>Selbstgestaltung</h2>
+        <p class="lead">
+          Ihre Welt verändert sich nicht durch äußere Kontrolle.
+          Sie verändert sich, wenn Sie Ihre innere Brille bewusst wählen.
+        </p>
+        <p class="quote">
+          Wer seine Wahrnehmung differenziert, beginnt anders zu handeln.<br/>
+          Wer anders handelt, gestaltet sein Leben neu. <strong>Bewusst. Klar. Eigenverantwortlich.</strong>
+        </p>
+      </div>
+    </section>
+
+    <!-- DENKRAUM -->
+    <section id="denkraum">
+      <div class="section-card">
+        <h2>Der Denkraum</h2>
+        <p class="lead">
+          Der Denkraum ist die innere Instanz, die zwischen Reiz und Reaktion tritt.
+          Kein „positives Denken“, kein Selbstbetrug – sondern ein nüchterner Ort für klare Unterscheidungen:
+          Was ist Tatsache? Was ist Interpretation? Was ist Projektion? Was ist Entscheidung?
+        </p>
+
+        <div class="cols">
+          <div>
+            <p class="lead" style="margin-bottom:10px;"><strong>Im Denkraum üben Sie:</strong></p>
+            <ul class="bullets">
+              <li>Wahrnehmung zu entkoppeln: Reiz ≠ Bedeutung</li>
+              <li>Bewertungen sichtbar zu machen</li>
+              <li>emotionale Dynamik zu regulieren, ohne sie zu verdrängen</li>
+              <li>Handlungsspielräume zu erweitern</li>
+            </ul>
+          </div>
+          <div>
+            <p class="lead" style="margin-bottom:10px;"><strong>Wirkung im Alltag:</strong></p>
+            <ul class="bullets">
+              <li>mehr Stabilität bei Druck und Komplexität</li>
+              <li>weniger Übernahme fremder Narrative</li>
+              <li>klarere Kommunikation</li>
+              <li>bewusstere Entscheidungen</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="actions" style="margin-top:16px;">
+          <a class="btn" href="#programm">Weiter zum Programm</a>
+          <button class="btn primary" data-open-modal>Gespräch anfragen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMM -->
+    <section id="programm">
+      <div class="section-card">
+        <h2>Grundlagenraum – Innere Klarheit & Selbstführung</h2>
+        <p class="lead">
+          Ein strukturierter Bildungsraum für Erwachsene, die bereit sind,
+          aus reaktiven Mustern auszusteigen, geistige Unabhängigkeit zu entwickeln,
+          innere Stabilität aufzubauen und ihr Leben bewusst zu gestalten.
+        </p>
+
+        <div class="program">
+          <div>
+            <div class="pill">8 Wochen</div>
+            <div class="pill">Begrenzte Teilnehmerzahl</div>
+            <div class="pill">Persönliches Vorgespräch</div>
+
+            <div class="divider"></div>
+
+            <p class="lead" style="margin:0 0 10px 0;"><strong>Für wen?</strong></p>
+            <ul class="bullets">
+              <li>Sie merken, dass Sie zu oft „reagieren“, statt zu wählen.</li>
+              <li>Sie wollen Klarheit statt neue Erzählungen.</li>
+              <li>Sie möchten Ihre Wahrnehmung als Werkzeug beherrschen – nicht als Zufall erleben.</li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="lead" style="margin:0 0 10px 0;"><strong>Das Ergebnis</strong></p>
+            <ul class="bullets">
+              <li>mehr innere Distanz zu Triggern</li>
+              <li>klarere Entscheidungen</li>
+              <li>stabilere Selbstführung</li>
+              <li>geistige Souveränität</li>
+            </ul>
+
+            <div class="divider"></div>
+
+            <button class="btn primary" style="width:100%;" data-open-modal>Gespräch anfragen</button>
+            <p class="micro">Kein Verkaufsdruck. Nur Klärung.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="section-card faq">
+        <h2>FAQ</h2>
+
+        <details>
+          <summary>Ist das Therapie oder Coaching?</summary>
+          <p>
+            Nein. FreyGeist ist Bildungsarbeit: ein strukturierter Raum für Wahrnehmung, Selbstführung und geistige Unabhängigkeit.
+            Falls therapeutische Themen im Vordergrund stehen, klären wir das im Vorgespräch sorgfältig.
+          </p>
+        </details>
+
+        <details>
+          <summary>Muss ich „spirituell“ sein?</summary>
+          <p>
+            Nein. Es geht nicht um Glaubenssysteme, sondern um klare Unterscheidungen: Muster erkennen, Reaktivität verstehen,
+            Entscheidungen bewusster treffen.
+          </p>
+        </details>
+
+        <details>
+          <summary>Wie läuft das Vorgespräch ab?</summary>
+          <p>
+            Kurz und nüchtern: Wir klären Ausgangslage, Zielrichtung und ob der Grundlagenraum das passende Format ist.
+          </p>
+        </details>
+
+        <details>
+          <summary>Wie groß ist die Gruppe?</summary>
+          <p>
+            Begrenzt. Genau deshalb: damit der Denkraum praktisch wird – nicht theoretisch.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section id="kontakt">
+      <div class="section-card">
+        <h2>Kontakt</h2>
+        <p class="lead">
+          Wenn Sie möchten, schreiben Sie kurz, worum es geht. Ich melde mich mit Terminvorschlägen für ein kurzes Gespräch.
+        </p>
+
+        <div class="actions">
+          <button class="btn primary" data-open-modal>Gespräch anfragen</button>
+          <a class="btn" href="#ausgangslage">Zurück nach oben</a>
+        </div>
+
+        <p class="micro">
+          Hinweis: In dieser Demo ist kein echter Versand integriert. Für live: Formular an E-Mail/CRM anbinden.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="foot">
+        <div>© <span id="year"></span> FreyGeist</div>
+        <div>
+          <a href="#" onclick="alert('Platzhalter: Impressum/Datenschutz'); return false;">Impressum</a>
+          &nbsp;·&nbsp;
+          <a href="#" onclick="alert('Platzhalter: Datenschutz'); return false;">Datenschutz</a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- MODAL: Gespräch anfragen -->
+  <div class="modal-backdrop" id="backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <header>
+        <div>
+          <h3>Gespräch anfragen</h3>
+          <p class="micro" style="margin:6px 0 0;">15 Minuten. Unverbindlich. Klärung, ob es passt.</p>
+        </div>
+        <button class="close" id="closeModal" aria-label="Schließen">Schließen</button>
+      </header>
+
+      <div class="body">
+        <form class="form" onsubmit="return fakeSubmit(event)">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" autocomplete="name" placeholder="Ihr Name" />
+          </div>
+          <div>
+            <label for="email">E-Mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="name@domain.ch" required />
+          </div>
+          <div class="full">
+            <label for="msg">Worum geht es (1–3 Sätze)?</label>
+            <textarea id="msg" name="msg" placeholder="Kurz: Ausgangslage, was Sie klären möchten."></textarea>
+          </div>
+
+          <div class="actions full">
+            <button class="btn" type="button" id="cancel">Abbrechen</button>
+            <button class="btn primary" type="submit">Anfrage speichern</button>
+          </div>
+          <p class="micro full" id="formNote" style="display:none;"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Smooth scroll
+    document.documentElement.style.scrollBehavior = "smooth";
+
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Modal logic
+    const backdrop = document.getElementById("backdrop");
+    const closeModalBtn = document.getElementById("closeModal");
+    const cancelBtn = document.getElementById("cancel");
+
+    function openModal(){
+      backdrop.style.display = "flex";
+      backdrop.setAttribute("aria-hidden", "false");
+      // focus email for convenience
+      setTimeout(() => document.getElementById("email").focus(), 50);
+    }
+    function closeModal(){
+      backdrop.style.display = "none";
+      backdrop.setAttribute("aria-hidden", "true");
+    }
+
+    document.querySelectorAll("[data-open-modal]").forEach(b => b.addEventListener("click", openModal));
+    closeModalBtn.addEventListener("click", closeModal);
+    cancelBtn.addEventListener("click", closeModal);
+
+    backdrop.addEventListener("click", (e) => {
+      if(e.target === backdrop) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if(e.key === "Escape" && backdrop.style.display === "flex") closeModal();
+    });
+
+    // Demo-submit (no backend). Stores in localStorage so you can see it "works".
+    function fakeSubmit(e){
+      e.preventDefault();
+      const data = {
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        msg: document.getElementById("msg").value.trim(),
+        ts: new Date().toISOString()
+      };
+      const existing = JSON.parse(localStorage.getItem("freigeist_requests") || "[]");
+      existing.push(data);
+      localStorage.setItem("freigeist_requests", JSON.stringify(existing));
+
+      const note = document.getElementById("formNote");
+      note.style.display = "block";
+      note.textContent = "Gespeichert (Demo). Für live: Formular an E-Mail/CRM anbinden.";
+      e.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
